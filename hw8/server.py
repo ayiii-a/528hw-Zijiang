@@ -65,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def log_cloud(self, severity, status, message, **fields):
-        """Structured entry in Cloud Logging (log name hw4-file-server), also printed to the journal."""
+        """Structured entry in Cloud Logging (log name hw8-file-server), also printed to the journal."""
         entry = {"message": message, "status": status, "method": self.command,
                  "path": self.path, "client": self.client_address[0], **fields}
         print(severity, json.dumps(entry), flush=True)
