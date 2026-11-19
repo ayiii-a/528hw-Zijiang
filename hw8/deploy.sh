@@ -72,8 +72,9 @@ create_vm hw8-reporter us-central1-a "$REPORTER_SA" "$HERE/../hw4/service2/start
 
 # --- load balancer: health check -> regional backend service with both groups -> forwarding rule on a static IP
 # A backend is marked down after 2 failed probes and up again after 2 good ones, probed every 2 s.
+# (MSYS2_ARG_CONV_EXCL: Git Bash on Windows would otherwise turn /healthz into C:/Program Files/Git/healthz)
 gcloud compute health-checks describe hw8-hc --region="$REGION" >/dev/null 2>&1 ||
-    gcloud compute health-checks create http hw8-hc --region="$REGION" --port=80 --request-path=/healthz \
+    MSYS2_ARG_CONV_EXCL=--request-path gcloud compute health-checks create http hw8-hc --region="$REGION" --port=80 --request-path=/healthz \
         --check-interval=2s --timeout=1s --unhealthy-threshold=2 --healthy-threshold=2 --enable-logging
 gcloud compute backend-services describe hw8-backend --region="$REGION" >/dev/null 2>&1 ||
     gcloud compute backend-services create hw8-backend --region="$REGION" --load-balancing-scheme=EXTERNAL \
